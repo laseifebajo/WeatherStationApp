@@ -1,0 +1,37 @@
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="WeatherStationApp.Views.ComparePage"
+    Title="Compare Weather"
+    BackgroundColor="#F3F6FB">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18">
+
+            <Label
+                Text="Weather Comparison"
+                FontSize="26"
+                FontAttributes="Bold"
+                TextColor="#172554" />
+
+            <Label
+                Text="Compare current weather across your saved locations."
+                FontSize="14"
+                TextColor="#64748B" />
+
+            <Button
+                Text="Refresh Comparison"
+                BackgroundColor="#2563EB"
+                TextColor="White"
+                CornerRadius="12"
+                Clicked="OnRefreshClicked" />
+
+            <VerticalStackLayout
+                x:Name="ComparisonList"
+                Spacing="14" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

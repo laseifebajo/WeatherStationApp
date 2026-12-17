@@ -1,0 +1,136 @@
+
+using System.Collections.ObjectModel;
+using WeatherStationApp.Models;
+using WeatherStationApp.Services;
+
+namespace WeatherStationApp.Views;
+
+public partial class ComparePage : ContentPage
+{
+    private readonly WeatherService _weatherService = new();
+    private readonly StorageService _storageService = new();
+
+    private const string StorageFileName = "locations.json";
+
+    public ComparePage()
+    {
+        InitializeComponent();
+    }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await LoadComparisonAsync();
+    }
+
+    private async void OnRefreshClicked(object? sender, EventArgs e)
+    {
+        await LoadComparisonAsync();
+    }
+
+    private async Task LoadComparisonAsync()
+    {
+        ComparisonList.Children.Clear();
+
+        try
+        {
+            List<City>? cities =
+                await _storageService.LoadAsync<List<City>>(
+                    StorageFileName);
+
+            if (cities == null || cities.Count == 0)
+            {
+                ComparisonList.Children.Add(new Label
+                {
+                    Text = "No saved locations available.",
+                    TextColor = Colors.Gray
+                });
+
+                return;
+            }
+
+            foreach (City city in cities)
+            {
+                Label loadingLabel = new()
+                {
+                    Text = $"Loading weather for {city.DisplayName}...",
+                    TextColor = Colors.Gray
+                };
+
+                ComparisonList.Children.Add(loadingLabel);
+
+                WeatherData? weather =
+                    await _weatherService.GetWeatherAsync(
+                        city.Latitude,
+                        city.Longitude);
+
+                ComparisonList.Children.Remove(loadingLabel);
+
+                if (weather == null)
+                    continue;
+
+                Border weatherCard = new()
+                {
+                    BackgroundColor = Colors.White,
+                    StrokeThickness = 0,
+                    Padding = 18,
+                    StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle
+                    {
+                        CornerRadius = 18
+                    },
+                    Content = new VerticalStackLayout
+                    {
+                        Spacing = 9,
+                        Children =
+                        {
+                            new Label
+                            {
+                                Text = city.DisplayName,
+                                FontSize = 20,
+                                FontAttributes = FontAttributes.Bold,
+                                TextColor = Color.FromArgb("#172554")
+                            },
+                            new Label
+                            {
+                                Text = $"{weather.Temperature:F1}°C",
+                                FontSize = 34,
+                                FontAttributes = FontAttributes.Bold,
+                                TextColor = Color.FromArgb("#2563EB")
+                            },
+                            new Label
+                            {
+                                Text = weather.GetWeatherDescription(),
+                                FontSize = 16,
+                                TextColor = Colors.Gray
+                            },
+                            new Label
+                            {
+                                Text = $"Feels like: {weather.FeelsLike:F1}°C",
+                                TextColor = Colors.DarkSlateGray
+                            },
+                            new Label
+                            {
+                                Text = $"Wind: {weather.WindSpeed:F1} km/h",
+                                TextColor = Colors.DarkSlateGray
+                            },
+                            new Label
+                            {
+                                Text = $"Humidity: {weather.Humidity:F0}%",
+                                TextColor = Colors.DarkSlateGray
+                            }
+                        }
+                    }
+                };
+
+                ComparisonList.Children.Add(weatherCard);
+            }
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync(
+                "Comparison error",
+                $"Unable to load comparisons: {ex.Message}",
+                "OK");
+        }
+    }
+}

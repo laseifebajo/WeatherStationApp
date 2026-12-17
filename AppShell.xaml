@@ -19,6 +19,11 @@
             ContentTemplate="{DataTemplate views:LocationsPage}"
             Route="LocationsPage" />
 
+        <ShellContent
+            Title="Compare"
+            ContentTemplate="{DataTemplate views:ComparePage}"
+            Route="ComparePage" />
+
     </TabBar>
 
 </Shell>

@@ -14,42 +14,51 @@ public class WeatherService
         _httpClient = new HttpClient();
     }
 
-    public async Task<WeatherData?> GetWeatherAsync()
+    
+public Task<WeatherData?> GetWeatherAsync()
+{
+    // Keep the existing dashboard working with Galway.
+    return GetWeatherAsync(53.2707, -9.0568);
+}
+
+public async Task<WeatherData?> GetWeatherAsync(double latitude,double longitude)
+{
+    try
     {
-        
-        try
+        string lat = latitude.ToString(CultureInfo.InvariantCulture);
+        string lon = longitude.ToString(CultureInfo.InvariantCulture);
+
+        string url =
+            "https://api.open-meteo.com/v1/forecast" +
+            $"?latitude={lat}" +
+            $"&longitude={lon}" +
+            "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m";
+
+        string response = await _httpClient.GetStringAsync(url);
+
+        using JsonDocument document = JsonDocument.Parse(response);
+
+        JsonElement current = document.RootElement
+            .GetProperty("current");
+
+        return new WeatherData
         {
-            string url =
-                "https://api.open-meteo.com/v1/forecast" +
-                "?latitude=53.2707" +
-                "&longitude=-9.0568" +
-                "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m";
-
-            string response = await _httpClient.GetStringAsync(url);
-
-            using JsonDocument document = JsonDocument.Parse(response);
-
-            JsonElement current = document.RootElement
-                .GetProperty("current");
-
-            return new WeatherData
-            {
-                Temperature = current.GetProperty("temperature_2m").GetDouble(),
-                FeelsLike = current.GetProperty("apparent_temperature").GetDouble(),
-                Humidity = current.GetProperty("relative_humidity_2m").GetDouble(),
-                WindSpeed = current.GetProperty("wind_speed_10m").GetDouble(),
-                WeatherCode = current.GetProperty("weather_code").GetInt32()
-                
-            };
-        }
-        catch (Exception ex)
-        {
-            System.Diagnostics.Debug.WriteLine(
-                $"Weather request failed: {ex.Message}");
-
-            return null;
-        }
+            Temperature = current.GetProperty("temperature_2m").GetDouble(),
+            FeelsLike = current.GetProperty("apparent_temperature").GetDouble(),
+            Humidity = current.GetProperty("relative_humidity_2m").GetDouble(),
+            WindSpeed = current.GetProperty("wind_speed_10m").GetDouble(),
+            WeatherCode = current.GetProperty("weather_code").GetInt32()
+        };
     }
+    catch (Exception ex)
+    {
+        System.Diagnostics.Debug.WriteLine(
+            $"Weather request failed: {ex.Message}");
+
+        return null;
+    }
+}
+
     
 public async Task<List<DailyForecast>?> GetForecastAsync()
 {
