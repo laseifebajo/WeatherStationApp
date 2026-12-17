@@ -2,29 +2,68 @@
 using System.Collections.ObjectModel;
 using System.Text.Json;
 using WeatherStationApp.Models;
+using WeatherStationApp.Services;
 
 namespace WeatherStationApp.Views;
 
 public partial class LocationsPage : ContentPage
 {
     private readonly ObservableCollection<City> _cities = new();
+    private readonly StorageService _storageService = new();
 
     private static readonly HttpClient _httpClient = new();
+
+    private const string StorageFileName = "locations.json";
 
     public LocationsPage()
     {
         InitializeComponent();
 
-        _cities.Add(new City
-        {
-            Name = "Galway",
-            Country = "Ireland",
-            Latitude = 53.2707,
-            Longitude = -9.0568,
-            IsFavourite = true
-        });
-
         CitiesList.ItemsSource = _cities;
+
+        LoadCitiesAsync();
+    }
+
+    private async void LoadCitiesAsync()
+    {
+        try
+        {
+            List<City>? savedCities =
+                await _storageService.LoadAsync<List<City>>(StorageFileName);
+
+            if (savedCities != null && savedCities.Count > 0)
+            {
+                foreach (City city in savedCities)
+                    _cities.Add(city);
+            }
+            else
+            {
+                _cities.Add(new City
+                {
+                    Name = "Galway",
+                    Country = "Ireland",
+                    Latitude = 53.2707,
+                    Longitude = -9.0568,
+                    IsFavourite = true
+                });
+
+                await SaveCitiesAsync();
+            }
+        }
+        catch (Exception)
+        {
+            await DisplayAlertAsync(
+                "Storage error",
+                "Unable to load saved locations.",
+                "OK");
+        }
+    }
+
+    private async Task SaveCitiesAsync()
+    {
+        await _storageService.SaveAsync(
+            StorageFileName,
+            _cities.ToList());
     }
 
     private async void OnAddCityClicked(object? sender, EventArgs e)
@@ -37,7 +76,6 @@ public partial class LocationsPage : ContentPage
                 "Missing city",
                 "Please enter a city name.",
                 "OK");
-
             return;
         }
 
@@ -50,14 +88,14 @@ public partial class LocationsPage : ContentPage
 
             using JsonDocument document = JsonDocument.Parse(response);
 
-            if (!document.RootElement.TryGetProperty("results", out JsonElement results)
-                || results.GetArrayLength() == 0)
+            if (!document.RootElement.TryGetProperty(
+                "results", out JsonElement results) ||
+                results.GetArrayLength() == 0)
             {
                 await DisplayAlertAsync(
                     "No results",
                     $"No locations found for {cityName}.",
                     "OK");
-
                 return;
             }
 
@@ -68,9 +106,10 @@ public partial class LocationsPage : ContentPage
                 matchingCities.Add(new City
                 {
                     Name = result.GetProperty("name").GetString() ?? cityName,
-                    Country = result.TryGetProperty("country", out JsonElement country)
-                        ? country.GetString() ?? "Unknown"
-                        : "Unknown",
+                    Country = result.TryGetProperty(
+                        "country", out JsonElement country)
+                            ? country.GetString() ?? "Unknown"
+                            : "Unknown",
                     Latitude = result.GetProperty("latitude").GetDouble(),
                     Longitude = result.GetProperty("longitude").GetDouble()
                 });
@@ -102,11 +141,12 @@ public partial class LocationsPage : ContentPage
                     "Already added",
                     "This location is already in your list.",
                     "OK");
-
                 return;
             }
 
             _cities.Add(cityToAdd);
+
+            await SaveCitiesAsync();
 
             CityEntry.Text = "";
 
@@ -119,14 +159,15 @@ public partial class LocationsPage : ContentPage
         {
             await DisplayAlertAsync(
                 "Search error",
-                "Unable to search for locations. Please check your internet connection and try again.",
+                "Unable to search for locations. Check your internet connection and try again.",
                 "OK");
         }
     }
 
-    private void OnFavouriteClicked(object? sender, EventArgs e)
+    private async void OnFavouriteClicked(object? sender, EventArgs e)
     {
-        if (sender is Button button && button.BindingContext is City city)
+        if (sender is Button button &&
+            button.BindingContext is City city)
         {
             city.IsFavourite = !city.IsFavourite;
 
@@ -134,14 +175,19 @@ public partial class LocationsPage : ContentPage
 
             if (index >= 0)
                 _cities[index] = city;
+
+            await SaveCitiesAsync();
         }
     }
 
-    private void OnRemoveCityClicked(object? sender, EventArgs e)
+    private async void OnRemoveCityClicked(object? sender, EventArgs e)
     {
-        if (sender is Button button && button.BindingContext is City city)
+        if (sender is Button button &&
+            button.BindingContext is City city)
         {
             _cities.Remove(city);
+
+            await SaveCitiesAsync();
         }
     }
 }
