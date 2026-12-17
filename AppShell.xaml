@@ -1,0 +1,24 @@
+<Shell
+    xmlns:local="clr-namespace:WeatherStationApp"
+    x:Class="WeatherStationApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:WeatherStationApp.Views"
+    FlyoutBehavior="Disabled"
+    Title="Weather Station">
+
+    <TabBar>
+
+        <ShellContent
+            Title="Weather"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage" />
+
+        <ShellContent
+            Title="Locations"
+            ContentTemplate="{DataTemplate views:LocationsPage}"
+            Route="LocationsPage" />
+
+    </TabBar>
+
+</Shell>

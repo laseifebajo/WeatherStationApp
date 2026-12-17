@@ -1,0 +1,88 @@
+
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="WeatherStationApp.Views.LocationsPage"
+    Title="Locations"
+    BackgroundColor="#F3F6FB">
+
+    <VerticalStackLayout Padding="20" Spacing="18">
+
+        <Label
+            Text="My Locations"
+            FontSize="28"
+            FontAttributes="Bold"
+            TextColor="#172554" />
+
+        <Label
+            Text="Manage your favourite weather locations."
+            FontSize="14"
+            TextColor="#64748B" />
+
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+
+            <Entry
+                x:Name="CityEntry"
+                Placeholder="Enter a city name"
+                BackgroundColor="White"
+                TextColor="#172554" />
+
+            <Button
+                Grid.Column="1"
+                Text="Add"
+                BackgroundColor="#2563EB"
+                TextColor="White"
+                Clicked="OnAddCityClicked" />
+
+        </Grid>
+
+        <CollectionView x:Name="CitiesList">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Border
+                        BackgroundColor="White"
+                        Padding="15"
+                        Margin="0,5">
+
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16" />
+                        </Border.StrokeShape>
+
+                        <Grid ColumnDefinitions="*,Auto,Auto">
+
+                            <Label
+                                Text="{Binding DisplayName}"
+                                FontSize="17"
+                                FontAttributes="Bold"
+                                TextColor="#172554"
+                                VerticalOptions="Center" />
+
+                            <Button
+                                Grid.Column="1"
+                                Text="{Binding FavouriteText}"
+                                Clicked="OnFavouriteClicked"
+                                BackgroundColor="Transparent"
+                                TextColor="#2563EB" />
+
+                            <Button
+                                Grid.Column="2"
+                                Text="Remove"
+                                Clicked="OnRemoveCityClicked"
+                                BackgroundColor="Transparent"
+                                TextColor="#DC2626" />
+
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </VerticalStackLayout>
+
+</ContentPage>
