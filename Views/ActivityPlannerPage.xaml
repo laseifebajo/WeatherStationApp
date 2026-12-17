@@ -1,0 +1,80 @@
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="WeatherStationApp.Views.ActivityPlannerPage"
+    Title="Activity Planner"
+    BackgroundColor="#F3F6FB">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18">
+
+            <Label
+                Text="Activity Planner"
+                FontSize="26"
+                FontAttributes="Bold"
+                TextColor="#172554" />
+
+            <Label
+                Text="Plan your activities around the weather."
+                FontSize="14"
+                TextColor="#64748B" />
+
+            <Border
+                BackgroundColor="White"
+                Padding="18"
+                StrokeThickness="0">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Create an activity"
+                        FontSize="19"
+                        FontAttributes="Bold"
+                        TextColor="#172554" />
+
+                    <Entry
+                        x:Name="ActivityNameEntry"
+                        Placeholder="Activity name (e.g. Coastal walk)" />
+
+                    <DatePicker
+                        x:Name="ActivityDatePicker" />
+
+                    <Picker
+                        x:Name="LocationPicker"
+                        Title="Choose a location"
+                        ItemDisplayBinding="{Binding DisplayName}" />
+
+                    <Editor
+                        x:Name="ActivityDescriptionEditor"
+                        Placeholder="Additional details..."
+                        HeightRequest="85" />
+
+                    <Button
+                        Text="Save Activity"
+                        BackgroundColor="#2563EB"
+                        TextColor="White"
+                        CornerRadius="12"
+                        Clicked="OnSaveActivityClicked" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Label
+                Text="My Planned Activities"
+                FontSize="21"
+                FontAttributes="Bold"
+                TextColor="#172554" />
+
+            <VerticalStackLayout
+                x:Name="ActivitiesList"
+                Spacing="12" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -24,6 +24,11 @@
             ContentTemplate="{DataTemplate views:ComparePage}"
             Route="ComparePage" />
 
+        <ShellContent
+            Title="Planner"
+            ContentTemplate="{DataTemplate views:ActivityPlannerPage}"
+            Route="ActivityPlannerPage" />
+
     </TabBar>
 
 </Shell>
