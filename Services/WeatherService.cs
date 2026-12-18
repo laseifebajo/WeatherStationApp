@@ -173,5 +173,67 @@ public async Task<List<HourlyForecast>?> GetHourlyForecastAsync()
     }
 }
 
+public async Task<DailyForecast?> GetForecastForDateAsync(
+    double latitude,
+    double longitude,
+    DateTime selectedDate)
+{
+    try
+    {
+        string lat = latitude.ToString(CultureInfo.InvariantCulture);
+        string lon = longitude.ToString(CultureInfo.InvariantCulture);
+
+        string url =
+            "https://api.open-meteo.com/v1/forecast" +
+            $"?latitude={lat}" +
+            $"&longitude={lon}" +
+            "&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max" +
+            "&forecast_days=16" +
+            "&timezone=auto";
+
+        string response = await _httpClient.GetStringAsync(url);
+
+        using JsonDocument document = JsonDocument.Parse(response);
+
+        JsonElement daily = document.RootElement.GetProperty("daily");
+
+        var dates = daily.GetProperty("time").EnumerateArray().ToList();
+        var maxTemps = daily.GetProperty("temperature_2m_max").EnumerateArray().ToList();
+        var minTemps = daily.GetProperty("temperature_2m_min").EnumerateArray().ToList();
+        var codes = daily.GetProperty("weather_code").EnumerateArray().ToList();
+        var rain = daily.GetProperty("precipitation_probability_max").EnumerateArray().ToList();
+
+        for (int i = 0; i < dates.Count; i++)
+        {
+            DateTime forecastDate = DateTime.Parse(dates[i].GetString()!);
+
+            if (forecastDate.Date == selectedDate.Date)
+            {
+                return new DailyForecast
+                {
+                    Date = forecastDate.ToString("ddd, dd MMM", CultureInfo.InvariantCulture),
+                    MaxTemperature = maxTemps[i].GetDouble(),
+                    MinTemperature = minTemps[i].GetDouble(),
+                    WeatherCode = codes[i].GetInt32(),
+                    RainProbability = rain[i].ValueKind == JsonValueKind.Null
+                        ? 0
+                        : rain[i].GetInt32()
+                };
+            }
+        }
+
+        // The selected date is outside the available forecast.
+        return null;
+    }
+    catch (Exception ex)
+    {
+        System.Diagnostics.Debug.WriteLine(
+            $"Activity weather forecast failed: {ex.Message}");
+
+        return null;
+    }
+}
+
+
 
 }

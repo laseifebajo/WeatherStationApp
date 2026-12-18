@@ -8,9 +8,9 @@ namespace WeatherStationApp.Views;
 public partial class ActivityPlannerPage : ContentPage
 {
     private readonly StorageService _storageService = new();
+    private readonly WeatherService _weatherService = new();
 
     private readonly ObservableCollection<City> _cities = new();
-
     private readonly ObservableCollection<Activity> _activities = new();
 
     private const string LocationsFile = "locations.json";
@@ -50,10 +50,12 @@ public partial class ActivityPlannerPage : ContentPage
                     _activities.Add(activity);
             }
 
-            DisplayActivities();
+            await DisplayActivitiesAsync();
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            System.Diagnostics.Debug.WriteLine(ex.Message);
+
             await DisplayAlertAsync(
                 "Loading error",
                 "Unable to load your saved activities.",
@@ -101,7 +103,7 @@ public partial class ActivityPlannerPage : ContentPage
         ActivityDescriptionEditor.Text = "";
         LocationPicker.SelectedItem = null;
 
-        DisplayActivities();
+        await DisplayActivitiesAsync();
 
         await DisplayAlertAsync(
             "Activity saved",
@@ -116,12 +118,19 @@ public partial class ActivityPlannerPage : ContentPage
             _activities.ToList());
     }
 
-    private void DisplayActivities()
+    private async Task DisplayActivitiesAsync()
     {
         ActivitiesList.Children.Clear();
 
         foreach (Activity activity in _activities)
         {
+            Label weatherLabel = new()
+            {
+                Text = "Loading weather forecast...",
+                TextColor = Colors.Gray,
+                FontSize = 14
+            };
+
             Border card = new()
             {
                 BackgroundColor = Colors.White,
@@ -158,12 +167,44 @@ public partial class ActivityPlannerPage : ContentPage
                             Text = activity.Description,
                             TextColor = Colors.DarkSlateGray
                         },
+                        new Label
+                        {
+                            Text = "Weather forecast",
+                            FontSize = 16,
+                            FontAttributes = FontAttributes.Bold,
+                            TextColor = Color.FromArgb("#2563EB")
+                        },
+                        weatherLabel,
                         CreateRemoveButton(activity)
                     }
                 }
             };
 
             ActivitiesList.Children.Add(card);
+
+            DailyForecast? forecast =
+                await _weatherService.GetForecastForDateAsync(
+                    activity.Latitude,
+                    activity.Longitude,
+                    activity.Date);
+
+            if (forecast != null)
+            {
+                weatherLabel.Text =
+                    $"{forecast.GetWeatherDescription()}\n" +
+                    $"Highest: {forecast.MaxTemperature:0}°C | " +
+                    $"Lowest: {forecast.MinTemperature:0}°C\n" +
+                    $"Chance of rain: {forecast.RainProbability}%";
+
+                weatherLabel.TextColor = Color.FromArgb("#334155");
+            }
+            else
+            {
+                weatherLabel.Text =
+                    "Forecast currently unavailable for this date.";
+
+                weatherLabel.TextColor = Colors.Gray;
+            }
         }
     }
 
@@ -183,7 +224,7 @@ public partial class ActivityPlannerPage : ContentPage
 
             await SaveActivitiesAsync();
 
-            DisplayActivities();
+            await DisplayActivitiesAsync();
         };
 
         return button;
