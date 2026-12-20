@@ -1,0 +1,109 @@
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="WeatherStationApp.Views.SettingsPage"
+    Title="Settings"
+    BackgroundColor="#F3F6FB">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18">
+
+            <Label
+                Text="Settings"
+                FontSize="26"
+                FontAttributes="Bold"
+                TextColor="#172554" />
+
+            <Label
+                Text="Customise your Weather Station experience."
+                FontSize="14"
+                TextColor="#64748B" />
+
+            <Border
+                BackgroundColor="White"
+                Padding="18"
+                StrokeThickness="0">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="16">
+
+                    <Label
+                        Text="Temperature unit"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        TextColor="#172554" />
+
+                    <Picker
+                        x:Name="TemperaturePicker"
+                        Title="Choose temperature unit">
+                        <Picker.Items>
+                            <x:String>Celsius</x:String>
+                            <x:String>Fahrenheit</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <BoxView HeightRequest="1" Color="#E2E8F0" />
+
+                    <Label
+                        Text="Wind speed unit"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        TextColor="#172554" />
+
+                    <Picker
+                        x:Name="WindSpeedPicker"
+                        Title="Choose wind speed unit">
+                        <Picker.Items>
+                            <x:String>km/h</x:String>
+                            <x:String>mph</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <BoxView HeightRequest="1" Color="#E2E8F0" />
+
+                    <Label
+                        Text="Default location"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        TextColor="#172554" />
+
+                    <Picker
+                        x:Name="DefaultLocationPicker"
+                        Title="Choose default location"
+                        ItemDisplayBinding="{Binding DisplayName}" />
+
+                    <BoxView HeightRequest="1" Color="#E2E8F0" />
+
+                    <Label
+                        Text="App theme"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        TextColor="#172554" />
+
+                    <Picker
+                        x:Name="ThemePicker"
+                        Title="Choose theme">
+                        <Picker.Items>
+                            <x:String>Light</x:String>
+                            <x:String>Dark</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Button
+                        Text="Save Settings"
+                        BackgroundColor="#2563EB"
+                        TextColor="White"
+                        CornerRadius="12"
+                        Clicked="OnSaveSettingsClicked" />
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

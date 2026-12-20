@@ -42,6 +42,7 @@
                     CharacterSpacing="1.5" />
 
                 <Label
+                    x:Name="LocationLabel"
                     Text="Galway, Ireland"
                     FontSize="20"
                     FontAttributes="Bold"

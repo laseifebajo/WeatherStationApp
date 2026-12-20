@@ -29,6 +29,11 @@
             ContentTemplate="{DataTemplate views:ActivityPlannerPage}"
             Route="ActivityPlannerPage" />
 
+        <ShellContent
+            Title="Settings"
+            ContentTemplate="{DataTemplate views:SettingsPage}"
+            Route="SettingsPage" />
+
     </TabBar>
 
 </Shell>
