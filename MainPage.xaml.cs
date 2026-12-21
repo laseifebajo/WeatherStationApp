@@ -107,6 +107,7 @@ public partial class MainPage : ContentPage
         }
 
         TemperatureLabel.Text = TemperatureText(weather.Temperature);
+        CurrentWeatherIcon.Text = weather.GetWeatherIcon();
         WeatherDescriptionLabel.Text = weather.GetWeatherDescription();
         FeelsLikeLabel.Text = $"Feels like {TemperatureText(weather.FeelsLike)}";
         WindLabel.Text = WindSpeedText(weather.WindSpeed);
@@ -141,25 +142,26 @@ public partial class MainPage : ContentPage
                 ColumnSpacing = 12
             };
 
-            var dayDetails = new VerticalStackLayout
-            {
-                Spacing = 3,
-                Children =
-                {
-                    new Label
-                    {
-                        Text = day.Date,
-                        TextColor = MainTextColor,
-                        FontAttributes = FontAttributes.Bold
-                    },
-                    new Label
-                    {
-                        Text = day.GetWeatherDescription(),
-                        FontSize = 12,
-                        TextColor = SecondaryTextColor
-                    }
-                }
-            };
+           var dayDetails = new VerticalStackLayout
+{
+    Spacing = 3,
+    Children =
+    {
+        new Label
+        {
+            Text = $"{day.GetWeatherIcon()}  {day.Date}",
+            TextColor = MainTextColor,
+            FontAttributes = FontAttributes.Bold,
+            FontSize = 15
+        },
+        new Label
+        {
+            Text = day.GetWeatherDescription(),
+            FontSize = 12,
+            TextColor = SecondaryTextColor
+        }
+    }
+};
 
             var temperatures = new Label
             {

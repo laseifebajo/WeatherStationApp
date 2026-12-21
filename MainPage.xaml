@@ -10,28 +10,20 @@
         <VerticalStackLayout Padding="22" Spacing="22">
 
             <!-- Header -->
-            <Grid ColumnDefinitions="*,Auto">
-                <VerticalStackLayout Spacing="3">
-                    <Label
-                        Text="WEATHER STATION"
-                        FontSize="13"
-                        FontAttributes="Bold"
-                        TextColor="{AppThemeBinding Light=#64748B, Dark=#CBD5E1}"
-                        CharacterSpacing="2" />
-
-                    <Label
-                        Text="Good morning!"
-                        FontSize="27"
-                        FontAttributes="Bold"
-                        TextColor="{AppThemeBinding Light=#172554, Dark=White}" />
-                </VerticalStackLayout>
+            <VerticalStackLayout Spacing="3">
+                <Label
+                    Text="WEATHER STATION"
+                    FontSize="13"
+                    FontAttributes="Bold"
+                    TextColor="{AppThemeBinding Light=#64748B, Dark=#CBD5E1}"
+                    CharacterSpacing="2" />
 
                 <Label
-                    Grid.Column="1"
-                    Text="☀️"
-                    FontSize="35"
-                    VerticalOptions="Center" />
-            </Grid>
+                    Text="Good morning!"
+                    FontSize="27"
+                    FontAttributes="Bold"
+                    TextColor="{AppThemeBinding Light=#172554, Dark=White}" />
+            </VerticalStackLayout>
 
             <!-- Location -->
             <VerticalStackLayout Spacing="4">
@@ -70,10 +62,14 @@
                         CharacterSpacing="1.5" />
 
                     <Grid ColumnDefinitions="*,Auto">
-                        <VerticalStackLayout Spacing="4">
+
+                        <VerticalStackLayout
+                            Grid.Column="0"
+                            Spacing="4">
+
                             <Label
                                 x:Name="TemperatureLabel"
-                                Text="18°"
+                                Text="18°C"
                                 FontSize="64"
                                 FontAttributes="Bold"
                                 TextColor="White" />
@@ -86,16 +82,20 @@
 
                             <Label
                                 x:Name="FeelsLikeLabel"
-                                Text="Feels like 17°"
+                                Text="Feels like 17°C"
                                 FontSize="14"
                                 TextColor="#DBEAFE" />
+
                         </VerticalStackLayout>
 
+                        <!-- Dynamic weather icon -->
                         <Label
+                            x:Name="CurrentWeatherIcon"
                             Grid.Column="1"
-                            Text="⛅"
-                            FontSize="65"
-                            VerticalOptions="Center" />
+                            FontSize="55"
+                            VerticalOptions="Center"
+                            HorizontalOptions="Center" />
+
                     </Grid>
 
                     <BoxView
@@ -103,12 +103,15 @@
                         Color="#60A5FA"
                         Margin="0,8" />
 
+                    <!-- Wind and humidity -->
                     <Grid ColumnDefinitions="*,*">
+
                         <VerticalStackLayout Spacing="5">
                             <Label
                                 Text="WIND"
                                 FontSize="11"
                                 TextColor="#DBEAFE" />
+
                             <Label
                                 x:Name="WindLabel"
                                 Text="14 km/h"
@@ -120,10 +123,12 @@
                         <VerticalStackLayout
                             Grid.Column="1"
                             Spacing="5">
+
                             <Label
                                 Text="HUMIDITY"
                                 FontSize="11"
                                 TextColor="#DBEAFE" />
+
                             <Label
                                 x:Name="HumidityLabel"
                                 Text="72%"
@@ -131,6 +136,7 @@
                                 FontAttributes="Bold"
                                 TextColor="White" />
                         </VerticalStackLayout>
+
                     </Grid>
 
                 </VerticalStackLayout>
@@ -138,15 +144,24 @@
 
             <!-- Hourly forecast -->
             <VerticalStackLayout Spacing="14">
+
+                <Label
+                    Text="Hourly Forecast"
+                    FontSize="21"
+                    FontAttributes="Bold"
+                    TextColor="{AppThemeBinding Light=#172554, Dark=White}" />
+
                 <ScrollView Orientation="Horizontal">
                     <HorizontalStackLayout
                         x:Name="HourlyForecastList"
                         Spacing="10" />
                 </ScrollView>
+
             </VerticalStackLayout>
 
             <!-- Five day forecast -->
             <VerticalStackLayout Spacing="12">
+
                 <Label
                     Text="5-Day Forecast"
                     FontSize="21"
@@ -165,24 +180,24 @@
                     <VerticalStackLayout
                         x:Name="ForecastList"
                         Spacing="16" />
+
                 </Border>
             </VerticalStackLayout>
 
-            <!-- Attribution -->
-            
-<Label
-    Text="Weather data by Open-Meteo.com"
-    FontSize="12"
-    TextColor="{AppThemeBinding Light=#64748B, Dark=#CBD5E1}"
-    HorizontalOptions="Center"
-    Margin="0,0,0,15">
+            <!-- Open-Meteo attribution -->
+            <Label
+                Text="Weather data by Open-Meteo.com"
+                FontSize="12"
+                TextColor="{AppThemeBinding Light=#64748B, Dark=#CBD5E1}"
+                HorizontalOptions="Center"
+                Margin="0,0,0,15">
 
-    <Label.GestureRecognizers>
-        <TapGestureRecognizer Tapped="OnOpenMeteoTapped" />
-    </Label.GestureRecognizers>
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer
+                        Tapped="OnOpenMeteoTapped" />
+                </Label.GestureRecognizers>
 
-</Label>
-
+            </Label>
 
         </VerticalStackLayout>
     </ScrollView>
