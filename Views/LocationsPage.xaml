@@ -1,4 +1,3 @@
-
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -6,34 +5,36 @@
     Title="Locations"
     BackgroundColor="{AppThemeBinding Light=#F3F6FB, Dark=#121826}">
 
-    <VerticalStackLayout Padding="20" Spacing="18">
+    <VerticalStackLayout Padding="20"
+            Spacing="18">
 
         <Label
             Text="My Locations"
             FontSize="28"
             FontAttributes="Bold"
-            TextColor="{AppThemeBinding Light=#172554, Dark=White}" />
+            TextColor="{AppThemeBinding Light=#172554, Dark=White}"/>
 
         <Label
             Text="Manage your favourite weather locations."
             FontSize="14"
-            TextColor="{AppThemeBinding Light=#64748B, Dark=#CBD5E1}" />
+            TextColor="{AppThemeBinding Light=#64748B, Dark=#CBD5E1}"/>
 
-        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+        <Grid ColumnDefinitions="*,Auto"
+                ColumnSpacing="10">
 
             <Entry
                 x:Name="CityEntry"
                 Placeholder="Enter a city name"
                 BackgroundColor="{AppThemeBinding Light=White, Dark=#1E293B}"
                 TextColor="{AppThemeBinding Light=#172554, Dark=White}"
-                PlaceholderColor="{AppThemeBinding Light=#64748B, Dark=#94A3B8}" />
+                PlaceholderColor="{AppThemeBinding Light=#64748B, Dark=#94A3B8}"/>
 
             <Button
                 Grid.Column="1"
                 Text="Add"
                 BackgroundColor="#2563EB"
                 TextColor="White"
-                Clicked="OnAddCityClicked" />
+                Clicked="OnAddCityClicked"/>
 
         </Grid>
 
@@ -49,7 +50,7 @@
                         Margin="0,5">
 
                         <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="16" />
+                            <RoundRectangle CornerRadius="16"/>
                         </Border.StrokeShape>
 
                         <Grid ColumnDefinitions="*,Auto,Auto">
@@ -59,21 +60,21 @@
                                 FontSize="17"
                                 FontAttributes="Bold"
                                 TextColor="{AppThemeBinding Light=#172554, Dark=White}"
-                                VerticalOptions="Center" />
+                                VerticalOptions="Center"/>
 
                             <Button
                                 Grid.Column="1"
                                 Text="{Binding FavouriteText}"
                                 Clicked="OnFavouriteClicked"
                                 BackgroundColor="Transparent"
-                                TextColor="#2563EB" />
+                                TextColor="#2563EB"/>
 
                             <Button
                                 Grid.Column="2"
                                 Text="Remove"
                                 Clicked="OnRemoveCityClicked"
                                 BackgroundColor="Transparent"
-                                TextColor="#DC2626" />
+                                TextColor="#DC2626"/>
 
                         </Grid>
 

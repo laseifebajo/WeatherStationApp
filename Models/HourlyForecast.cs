@@ -29,20 +29,20 @@ public class HourlyForecast
         };
     }
     public string GetWeatherIcon()
-{
-    return WeatherCode switch
     {
-        0 => "☀️",
-        1 => "🌤️",
-        2 => "⛅",
-        3 => "☁️",
-        45 or 48 => "🌫️",
-        51 or 53 or 55 => "🌦️",
-        61 or 63 or 65 => "🌧️",
-        71 or 73 or 75 => "❄️",
-        80 or 81 or 82 => "🌧️",
-        95 or 96 or 99 => "⛈️",
-        _ => "🌡️"
-    };
-}
+        return WeatherCode switch
+        {
+            0 => "☀️",
+            1 => "🌤️",
+            2 => "⛅",
+            3 => "☁️",
+            45 or 48 => "🌫️",
+            51 or 53 or 55 => "🌦️",
+            61 or 63 or 65 => "🌧️",
+            71 or 73 or 75 => "❄️",
+            80 or 81 or 82 => "🌧️",
+            95 or 96 or 99 => "⛈️",
+            _ => "🌡️"
+        };
+    }
 }

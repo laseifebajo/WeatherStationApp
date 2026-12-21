@@ -1,5 +1,4 @@
-﻿
-<ContentPage
+﻿<ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="WeatherStationApp.MainPage"
@@ -7,7 +6,8 @@
     BackgroundColor="{AppThemeBinding Light=#F3F6FB, Dark=#121826}">
 
     <ScrollView>
-        <VerticalStackLayout Padding="22" Spacing="22">
+        <VerticalStackLayout Padding="22"
+                             Spacing="22">
 
             <!-- Header -->
             <VerticalStackLayout Spacing="3">
@@ -16,13 +16,13 @@
                     FontSize="13"
                     FontAttributes="Bold"
                     TextColor="{AppThemeBinding Light=#64748B, Dark=#CBD5E1}"
-                    CharacterSpacing="2" />
+                    CharacterSpacing="2"/>
 
                 <Label
                     Text="Good morning!"
                     FontSize="27"
                     FontAttributes="Bold"
-                    TextColor="{AppThemeBinding Light=#172554, Dark=White}" />
+                    TextColor="{AppThemeBinding Light=#172554, Dark=White}"/>
             </VerticalStackLayout>
 
             <!-- Location -->
@@ -32,14 +32,14 @@
                     FontSize="11"
                     FontAttributes="Bold"
                     TextColor="{AppThemeBinding Light=#64748B, Dark=#CBD5E1}"
-                    CharacterSpacing="1.5" />
+                    CharacterSpacing="1.5"/>
 
                 <Label
                     x:Name="LocationLabel"
                     Text="Galway, Ireland"
                     FontSize="20"
                     FontAttributes="Bold"
-                    TextColor="{AppThemeBinding Light=#172554, Dark=White}" />
+                    TextColor="{AppThemeBinding Light=#172554, Dark=White}"/>
             </VerticalStackLayout>
 
             <!-- Main weather card -->
@@ -49,7 +49,7 @@
                 Padding="22">
 
                 <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="24" />
+                    <RoundRectangle CornerRadius="24"/>
                 </Border.StrokeShape>
 
                 <VerticalStackLayout Spacing="12">
@@ -59,7 +59,7 @@
                         FontSize="12"
                         TextColor="#DBEAFE"
                         FontAttributes="Bold"
-                        CharacterSpacing="1.5" />
+                        CharacterSpacing="1.5"/>
 
                     <Grid ColumnDefinitions="*,Auto">
 
@@ -72,19 +72,19 @@
                                 Text="18°C"
                                 FontSize="64"
                                 FontAttributes="Bold"
-                                TextColor="White" />
+                                TextColor="White"/>
 
                             <Label
                                 x:Name="WeatherDescriptionLabel"
                                 Text="Partly cloudy"
                                 FontSize="19"
-                                TextColor="White" />
+                                TextColor="White"/>
 
                             <Label
                                 x:Name="FeelsLikeLabel"
                                 Text="Feels like 17°C"
                                 FontSize="14"
-                                TextColor="#DBEAFE" />
+                                TextColor="#DBEAFE"/>
 
                         </VerticalStackLayout>
 
@@ -94,14 +94,14 @@
                             Grid.Column="1"
                             FontSize="55"
                             VerticalOptions="Center"
-                            HorizontalOptions="Center" />
+                            HorizontalOptions="Center"/>
 
                     </Grid>
 
                     <BoxView
                         HeightRequest="1"
                         Color="#60A5FA"
-                        Margin="0,8" />
+                        Margin="0,8"/>
 
                     <!-- Wind and humidity -->
                     <Grid ColumnDefinitions="*,*">
@@ -110,14 +110,14 @@
                             <Label
                                 Text="WIND"
                                 FontSize="11"
-                                TextColor="#DBEAFE" />
+                                TextColor="#DBEAFE"/>
 
                             <Label
                                 x:Name="WindLabel"
                                 Text="14 km/h"
                                 FontSize="16"
                                 FontAttributes="Bold"
-                                TextColor="White" />
+                                TextColor="White"/>
                         </VerticalStackLayout>
 
                         <VerticalStackLayout
@@ -127,14 +127,14 @@
                             <Label
                                 Text="HUMIDITY"
                                 FontSize="11"
-                                TextColor="#DBEAFE" />
+                                TextColor="#DBEAFE"/>
 
                             <Label
                                 x:Name="HumidityLabel"
                                 Text="72%"
                                 FontSize="16"
                                 FontAttributes="Bold"
-                                TextColor="White" />
+                                TextColor="White"/>
                         </VerticalStackLayout>
 
                     </Grid>
@@ -149,12 +149,12 @@
                     Text="Hourly Forecast"
                     FontSize="21"
                     FontAttributes="Bold"
-                    TextColor="{AppThemeBinding Light=#172554, Dark=White}" />
+                    TextColor="{AppThemeBinding Light=#172554, Dark=White}"/>
 
                 <ScrollView Orientation="Horizontal">
                     <HorizontalStackLayout
                         x:Name="HourlyForecastList"
-                        Spacing="10" />
+                        Spacing="10"/>
                 </ScrollView>
 
             </VerticalStackLayout>
@@ -166,7 +166,7 @@
                     Text="5-Day Forecast"
                     FontSize="21"
                     FontAttributes="Bold"
-                    TextColor="{AppThemeBinding Light=#172554, Dark=White}" />
+                    TextColor="{AppThemeBinding Light=#172554, Dark=White}"/>
 
                 <Border
                     BackgroundColor="{AppThemeBinding Light=White, Dark=#1E293B}"
@@ -174,12 +174,12 @@
                     StrokeThickness="0">
 
                     <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="18" />
+                        <RoundRectangle CornerRadius="18"/>
                     </Border.StrokeShape>
 
                     <VerticalStackLayout
                         x:Name="ForecastList"
-                        Spacing="16" />
+                        Spacing="16"/>
 
                 </Border>
             </VerticalStackLayout>
@@ -194,7 +194,7 @@
 
                 <Label.GestureRecognizers>
                     <TapGestureRecognizer
-                        Tapped="OnOpenMeteoTapped" />
+                        Tapped="OnOpenMeteoTapped"/>
                 </Label.GestureRecognizers>
 
             </Label>

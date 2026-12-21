@@ -1,4 +1,3 @@
-
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -7,29 +6,30 @@
     BackgroundColor="{AppThemeBinding Light=#F3F6FB, Dark=#121826}">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="18">
+        <VerticalStackLayout Padding="20"
+                             Spacing="18">
 
             <Label
                 Text="Weather Comparison"
                 FontSize="26"
                 FontAttributes="Bold"
-                TextColor="{AppThemeBinding Light=#172554, Dark=White}" />
+                TextColor="{AppThemeBinding Light=#172554, Dark=White}"/>
 
             <Label
                 Text="Compare current weather across your saved locations."
                 FontSize="14"
-                TextColor="{AppThemeBinding Light=#64748B, Dark=#CBD5E1}" />
+                TextColor="{AppThemeBinding Light=#64748B, Dark=#CBD5E1}"/>
 
             <Button
                 Text="Refresh Comparison"
                 BackgroundColor="#2563EB"
                 TextColor="White"
                 CornerRadius="12"
-                Clicked="OnRefreshClicked" />
+                Clicked="OnRefreshClicked"/>
 
             <VerticalStackLayout
                 x:Name="ComparisonList"
-                Spacing="14" />
+                Spacing="14"/>
 
         </VerticalStackLayout>
     </ScrollView>
