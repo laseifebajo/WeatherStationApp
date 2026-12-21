@@ -18,8 +18,12 @@ public partial class MainPage : ContentPage
 
         _weatherService = new WeatherService();
         _storageService = new StorageService();
+    }
+    protected override void OnAppearing()
+    {
+    base.OnAppearing();
 
-        LoadDashboardAsync();
+    LoadDashboardAsync();
     }
 
     private async void LoadDashboardAsync()
@@ -47,19 +51,21 @@ if (selectedCity == null && savedCities != null)
         city => city.IsFavourite);
 }
 
+double latitude = 53.2707;
+double longitude = -9.0568;
+
 if (selectedCity != null)
 {
     LocationLabel.Text = selectedCity.DisplayName;
-    await LoadWeather(selectedCity.Latitude, selectedCity.Longitude);
-}
-else
-{
-    await LoadWeather();
+
+    latitude = selectedCity.Latitude;
+    longitude = selectedCity.Longitude;
 }
 
-await LoadForecast();
-await LoadHourlyForecast();
-    }
+    await LoadWeather(latitude, longitude);
+    await LoadForecast(latitude, longitude);
+    await LoadHourlyForecast(latitude, longitude);
+}
 
     private double ConvertTemperature(double celsius)
     {
@@ -111,8 +117,7 @@ private async Task LoadWeather(double latitude = 53.2707, double longitude = -9.
     WindLabel.Text = WindSpeedText(weather.WindSpeed);
     HumidityLabel.Text = $"{weather.Humidity:0}%";
 }
-
-    private async Task LoadForecast()
+    private async Task LoadForecast(double latitude, double longitude)
     {
         var forecasts = await _weatherService.GetForecastAsync();
 
@@ -184,9 +189,7 @@ private async Task LoadWeather(double latitude = 53.2707, double longitude = -9.
             ForecastList.Children.Add(row);
         }
     }
-
-    private async Task LoadHourlyForecast()
-    {
+    private async Task LoadHourlyForecast(double latitude, double longitude)    {
         var forecasts = await _weatherService.GetHourlyForecastAsync();
 
         if (forecasts == null || forecasts.Count == 0)

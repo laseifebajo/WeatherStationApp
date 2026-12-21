@@ -60,14 +60,16 @@ public async Task<WeatherData?> GetWeatherAsync(double latitude,double longitude
 }
 
     
-public async Task<List<DailyForecast>?> GetForecastAsync()
-{
+public async Task<List<DailyForecast>?> GetForecastAsync(double latitude = 53.2707,double longitude = -9.0568){
     try
     {
+        string lat = latitude.ToString(CultureInfo.InvariantCulture);
+        string lon = longitude.ToString(CultureInfo.InvariantCulture);
+
         string url =
             "https://api.open-meteo.com/v1/forecast" +
-            "?latitude=53.2707" +
-            "&longitude=-9.0568" +
+            $"?latitude={lat}" +
+            $"&longitude={lon}" +
             "&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max" +
             "&forecast_days=5" +
             "&timezone=Europe%2FLondon";
@@ -116,14 +118,16 @@ public async Task<List<DailyForecast>?> GetForecastAsync()
     }
 }
 
-public async Task<List<HourlyForecast>?> GetHourlyForecastAsync()
-{
+public async Task<List<HourlyForecast>?> GetHourlyForecastAsync(double latitude = 53.2707,double longitude = -9.0568){
     try
     {
+        string lat = latitude.ToString(CultureInfo.InvariantCulture);
+        string lon = longitude.ToString(CultureInfo.InvariantCulture);
+
         string url =
             "https://api.open-meteo.com/v1/forecast" +
-            "?latitude=53.2707" +
-            "&longitude=-9.0568" +
+            $"?latitude={lat}" +
+            $"&longitude={lon}" +
             "&hourly=temperature_2m,weather_code,precipitation_probability" +
             "&forecast_days=2" +
             "&timezone=Europe%2FLondon";
