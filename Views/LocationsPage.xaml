@@ -1,11 +1,10 @@
 
-
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="WeatherStationApp.Views.LocationsPage"
     Title="Locations"
-    BackgroundColor="#F3F6FB">
+    BackgroundColor="{AppThemeBinding Light=#F3F6FB, Dark=#121826}">
 
     <VerticalStackLayout Padding="20" Spacing="18">
 
@@ -13,20 +12,21 @@
             Text="My Locations"
             FontSize="28"
             FontAttributes="Bold"
-            TextColor="#172554" />
+            TextColor="{AppThemeBinding Light=#172554, Dark=White}" />
 
         <Label
             Text="Manage your favourite weather locations."
             FontSize="14"
-            TextColor="#64748B" />
+            TextColor="{AppThemeBinding Light=#64748B, Dark=#CBD5E1}" />
 
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
 
             <Entry
                 x:Name="CityEntry"
                 Placeholder="Enter a city name"
-                BackgroundColor="White"
-                TextColor="#172554" />
+                BackgroundColor="{AppThemeBinding Light=White, Dark=#1E293B}"
+                TextColor="{AppThemeBinding Light=#172554, Dark=White}"
+                PlaceholderColor="{AppThemeBinding Light=#64748B, Dark=#94A3B8}" />
 
             <Button
                 Grid.Column="1"
@@ -43,7 +43,8 @@
                 <DataTemplate>
 
                     <Border
-                        BackgroundColor="White"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark=#1E293B}"
+                        Stroke="{AppThemeBinding Light=#E2E8F0, Dark=#334155}"
                         Padding="15"
                         Margin="0,5">
 
@@ -57,7 +58,7 @@
                                 Text="{Binding DisplayName}"
                                 FontSize="17"
                                 FontAttributes="Bold"
-                                TextColor="#172554"
+                                TextColor="{AppThemeBinding Light=#172554, Dark=White}"
                                 VerticalOptions="Center" />
 
                             <Button

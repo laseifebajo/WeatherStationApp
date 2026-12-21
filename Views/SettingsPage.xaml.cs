@@ -86,6 +86,8 @@ public partial class SettingsPage : ContentPage
         };
 
         await _storageService.SaveAsync(SettingsFile, settings);
+        Application.Current!.UserAppTheme =
+            settings.Theme == "Dark" ? AppTheme.Dark : AppTheme.Light;
 
         await DisplayAlertAsync(
             "Settings saved",

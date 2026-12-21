@@ -12,6 +12,21 @@ public partial class MainPage : ContentPage
 
     private AppSettings _settings = new();
 
+    private Color MainTextColor =>
+        Application.Current!.RequestedTheme == AppTheme.Dark
+            ? Colors.White
+            : Color.FromArgb("#172554");
+
+    private Color SecondaryTextColor =>
+        Application.Current!.RequestedTheme == AppTheme.Dark
+            ? Color.FromArgb("#CBD5E1")
+            : Color.FromArgb("#64748B");
+
+    private Color CardColor =>
+        Application.Current!.RequestedTheme == AppTheme.Dark
+            ? Color.FromArgb("#1E293B")
+            : Colors.White;
+
     public MainPage()
     {
         InitializeComponent();
@@ -19,11 +34,11 @@ public partial class MainPage : ContentPage
         _weatherService = new WeatherService();
         _storageService = new StorageService();
     }
+
     protected override void OnAppearing()
     {
-    base.OnAppearing();
-
-    LoadDashboardAsync();
+        base.OnAppearing();
+        LoadDashboardAsync();
     }
 
     private async void LoadDashboardAsync()
@@ -34,92 +49,73 @@ public partial class MainPage : ContentPage
         if (savedSettings != null)
             _settings = savedSettings;
 
-        City? selectedCity = null;
+        Application.Current!.UserAppTheme =
+            _settings.Theme == "Dark" ? AppTheme.Dark : AppTheme.Light;
 
-List<City>? savedCities =
-    await _storageService.LoadAsync<List<City>>("locations.json");
+        List<City>? savedCities =
+            await _storageService.LoadAsync<List<City>>("locations.json");
 
-if (savedCities != null)
-{
-    selectedCity = savedCities.FirstOrDefault(
-        city => city.DisplayName == _settings.DefaultLocation);
-}
+        City? selectedCity = savedCities?.FirstOrDefault(
+            city => city.DisplayName == _settings.DefaultLocation);
 
-if (selectedCity == null && savedCities != null)
-{
-    selectedCity = savedCities.FirstOrDefault(
-        city => city.IsFavourite);
-}
+        if (selectedCity == null)
+            selectedCity = savedCities?.FirstOrDefault(city => city.IsFavourite);
 
-double latitude = 53.2707;
-double longitude = -9.0568;
+        double latitude = selectedCity?.Latitude ?? 53.2707;
+        double longitude = selectedCity?.Longitude ?? -9.0568;
 
-if (selectedCity != null)
-{
-    LocationLabel.Text = selectedCity.DisplayName;
+        LocationLabel.Text = selectedCity?.DisplayName ?? "Galway, Ireland";
 
-    latitude = selectedCity.Latitude;
-    longitude = selectedCity.Longitude;
-}
-
-    await LoadWeather(latitude, longitude);
-    await LoadForecast(latitude, longitude);
-    await LoadHourlyForecast(latitude, longitude);
-}
+        await LoadWeather(latitude, longitude);
+        await LoadForecast(latitude, longitude);
+        await LoadHourlyForecast(latitude, longitude);
+    }
 
     private double ConvertTemperature(double celsius)
     {
-        if (_settings.TemperatureUnit == "Fahrenheit")
-            return (celsius * 9 / 5) + 32;
-
-        return celsius;
+        return _settings.TemperatureUnit == "Fahrenheit"
+            ? (celsius * 9 / 5) + 32
+            : celsius;
     }
 
     private string TemperatureText(double celsius)
     {
         string symbol = _settings.TemperatureUnit == "Fahrenheit" ? "°F" : "°C";
-
         return $"{ConvertTemperature(celsius):0}{symbol}";
-    }
-
-    private double ConvertWindSpeed(double kmh)
-    {
-        if (_settings.WindSpeedUnit == "mph")
-            return kmh * 0.621371;
-
-        return kmh;
     }
 
     private string WindSpeedText(double kmh)
     {
-        return $"{ConvertWindSpeed(kmh):0} {_settings.WindSpeedUnit}";
+        double speed = _settings.WindSpeedUnit == "mph"
+            ? kmh * 0.621371
+            : kmh;
+
+        return $"{speed:0} {_settings.WindSpeedUnit}";
     }
 
-    
-private async Task LoadWeather(double latitude = 53.2707, double longitude = -9.0568)
-{
-    var weather = await _weatherService.GetWeatherAsync(latitude, longitude);
-
-    if (weather == null)
+    private async Task LoadWeather(double latitude, double longitude)
     {
-        await DisplayAlertAsync(
-            "Weather unavailable",
-            "Unable to retrieve weather data. Please check your internet connection.",
-            "OK");
+        var weather = await _weatherService.GetWeatherAsync(latitude, longitude);
 
-        return;
+        if (weather == null)
+        {
+            await DisplayAlertAsync(
+                "Weather unavailable",
+                "Unable to retrieve weather data. Please check your internet connection.",
+                "OK");
+            return;
+        }
+
+        TemperatureLabel.Text = TemperatureText(weather.Temperature);
+        WeatherDescriptionLabel.Text = weather.GetWeatherDescription();
+        FeelsLikeLabel.Text = $"Feels like {TemperatureText(weather.FeelsLike)}";
+        WindLabel.Text = WindSpeedText(weather.WindSpeed);
+        HumidityLabel.Text = $"{weather.Humidity:0}%";
     }
 
-    TemperatureLabel.Text = TemperatureText(weather.Temperature);
-    WeatherDescriptionLabel.Text = weather.GetWeatherDescription();
-
-    FeelsLikeLabel.Text = $"Feels like {TemperatureText(weather.FeelsLike)}";
-    WindLabel.Text = WindSpeedText(weather.WindSpeed);
-    HumidityLabel.Text = $"{weather.Humidity:0}%";
-}
     private async Task LoadForecast(double latitude, double longitude)
     {
-        var forecasts = await _weatherService.GetForecastAsync();
+        var forecasts = await _weatherService.GetForecastAsync(latitude, longitude);
 
         if (forecasts == null)
         {
@@ -127,7 +123,6 @@ private async Task LoadWeather(double latitude = 53.2707, double longitude = -9.
                 "Forecast unavailable",
                 "Unable to retrieve the five-day forecast.",
                 "OK");
-
             return;
         }
 
@@ -154,14 +149,14 @@ private async Task LoadWeather(double latitude = 53.2707, double longitude = -9.
                     new Label
                     {
                         Text = day.Date,
-                        TextColor = Color.FromArgb("#172554"),
+                        TextColor = MainTextColor,
                         FontAttributes = FontAttributes.Bold
                     },
                     new Label
                     {
                         Text = day.GetWeatherDescription(),
                         FontSize = 12,
-                        TextColor = Color.FromArgb("#64748B")
+                        TextColor = SecondaryTextColor
                     }
                 }
             };
@@ -169,7 +164,7 @@ private async Task LoadWeather(double latitude = 53.2707, double longitude = -9.
             var temperatures = new Label
             {
                 Text = $"{TemperatureText(day.MaxTemperature)} / {TemperatureText(day.MinTemperature)}",
-                TextColor = Color.FromArgb("#172554"),
+                TextColor = MainTextColor,
                 FontAttributes = FontAttributes.Bold,
                 VerticalOptions = LayoutOptions.Center
             };
@@ -178,7 +173,7 @@ private async Task LoadWeather(double latitude = 53.2707, double longitude = -9.
             {
                 Text = $"{day.RainProbability}% rain",
                 FontSize = 11,
-                TextColor = Color.FromArgb("#2563EB"),
+                TextColor = Color.FromArgb("#60A5FA"),
                 VerticalOptions = LayoutOptions.Center
             };
 
@@ -189,8 +184,10 @@ private async Task LoadWeather(double latitude = 53.2707, double longitude = -9.
             ForecastList.Children.Add(row);
         }
     }
-    private async Task LoadHourlyForecast(double latitude, double longitude)    {
-        var forecasts = await _weatherService.GetHourlyForecastAsync();
+
+    private async Task LoadHourlyForecast(double latitude, double longitude)
+    {
+        var forecasts = await _weatherService.GetHourlyForecastAsync(latitude, longitude);
 
         if (forecasts == null || forecasts.Count == 0)
             return;
@@ -201,9 +198,9 @@ private async Task LoadWeather(double latitude = 53.2707, double longitude = -9.
         {
             var card = new Border
             {
-                BackgroundColor = Colors.White,
+                BackgroundColor = CardColor,
                 Padding = 12,
-                Stroke = Color.FromArgb("#D1D5DB"),
+                Stroke = SecondaryTextColor,
                 StrokeShape = new RoundRectangle
                 {
                     CornerRadius = 16
@@ -221,13 +218,13 @@ private async Task LoadWeather(double latitude = 53.2707, double longitude = -9.
                     {
                         Text = hour.Time,
                         FontSize = 11,
-                        TextColor = Color.FromArgb("#64748B")
+                        TextColor = SecondaryTextColor
                     },
                     new Label
                     {
                         Text = hour.GetWeatherDescription(),
                         FontSize = 10,
-                        TextColor = Color.FromArgb("#172554"),
+                        TextColor = MainTextColor,
                         HorizontalTextAlignment = TextAlignment.Center
                     },
                     new Label
@@ -235,19 +232,18 @@ private async Task LoadWeather(double latitude = 53.2707, double longitude = -9.
                         Text = TemperatureText(hour.Temperature),
                         FontSize = 18,
                         FontAttributes = FontAttributes.Bold,
-                        TextColor = Color.FromArgb("#172554")
+                        TextColor = MainTextColor
                     },
                     new Label
                     {
                         Text = $"{hour.RainProbability}% rain",
                         FontSize = 10,
-                        TextColor = Color.FromArgb("#2563EB")
+                        TextColor = Color.FromArgb("#60A5FA")
                     }
                 }
             };
 
             card.Content = content;
-
             HourlyForecastList.Children.Add(card);
         }
     }

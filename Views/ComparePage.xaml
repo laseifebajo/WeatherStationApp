@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="WeatherStationApp.Views.ComparePage"
     Title="Compare Weather"
-    BackgroundColor="#F3F6FB">
+    BackgroundColor="{AppThemeBinding Light=#F3F6FB, Dark=#121826}">
 
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="18">
@@ -13,12 +13,12 @@
                 Text="Weather Comparison"
                 FontSize="26"
                 FontAttributes="Bold"
-                TextColor="#172554" />
+                TextColor="{AppThemeBinding Light=#172554, Dark=White}" />
 
             <Label
                 Text="Compare current weather across your saved locations."
                 FontSize="14"
-                TextColor="#64748B" />
+                TextColor="{AppThemeBinding Light=#64748B, Dark=#CBD5E1}" />
 
             <Button
                 Text="Refresh Comparison"

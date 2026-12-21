@@ -1,9 +1,10 @@
-﻿<ContentPage
+﻿
+<ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="WeatherStationApp.MainPage"
     Title="Weather Station"
-    BackgroundColor="#F3F6FB">
+    BackgroundColor="{AppThemeBinding Light=#F3F6FB, Dark=#121826}">
 
     <ScrollView>
         <VerticalStackLayout Padding="22" Spacing="22">
@@ -15,14 +16,14 @@
                         Text="WEATHER STATION"
                         FontSize="13"
                         FontAttributes="Bold"
-                        TextColor="#64748B"
+                        TextColor="{AppThemeBinding Light=#64748B, Dark=#CBD5E1}"
                         CharacterSpacing="2" />
 
                     <Label
                         Text="Good morning!"
                         FontSize="27"
                         FontAttributes="Bold"
-                        TextColor="#172554" />
+                        TextColor="{AppThemeBinding Light=#172554, Dark=White}" />
                 </VerticalStackLayout>
 
                 <Label
@@ -38,7 +39,7 @@
                     Text="CURRENT LOCATION"
                     FontSize="11"
                     FontAttributes="Bold"
-                    TextColor="#64748B"
+                    TextColor="{AppThemeBinding Light=#64748B, Dark=#CBD5E1}"
                     CharacterSpacing="1.5" />
 
                 <Label
@@ -46,7 +47,7 @@
                     Text="Galway, Ireland"
                     FontSize="20"
                     FontAttributes="Bold"
-                    TextColor="#172554" />
+                    TextColor="{AppThemeBinding Light=#172554, Dark=White}" />
             </VerticalStackLayout>
 
             <!-- Main weather card -->
@@ -135,25 +136,28 @@
                 </VerticalStackLayout>
             </Border>
 
-            <!-- Today's forecast -->
+            <!-- Hourly forecast -->
             <VerticalStackLayout Spacing="14">
-            <ScrollView Orientation="Horizontal">
-                <HorizontalStackLayout
-                    x:Name="HourlyForecastList"
-                    Spacing="10" />
-            </ScrollView>
+                <ScrollView Orientation="Horizontal">
+                    <HorizontalStackLayout
+                        x:Name="HourlyForecastList"
+                        Spacing="10" />
+                </ScrollView>
             </VerticalStackLayout>
 
-            
             <!-- Five day forecast -->
             <VerticalStackLayout Spacing="12">
                 <Label
                     Text="5-Day Forecast"
                     FontSize="21"
                     FontAttributes="Bold"
-                    TextColor="#172554" />
+                    TextColor="{AppThemeBinding Light=#172554, Dark=White}" />
 
-                <Border BackgroundColor="White" Padding="16">
+                <Border
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#1E293B}"
+                    Padding="16"
+                    StrokeThickness="0">
+
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="18" />
                     </Border.StrokeShape>
@@ -164,12 +168,11 @@
                 </Border>
             </VerticalStackLayout>
 
-
             <!-- Attribution -->
             <Label
                 Text="Weather data by Open-Meteo.com"
                 FontSize="12"
-                TextColor="#64748B"
+                TextColor="{AppThemeBinding Light=#64748B, Dark=#CBD5E1}"
                 HorizontalOptions="Center"
                 Margin="0,0,0,15" />
 

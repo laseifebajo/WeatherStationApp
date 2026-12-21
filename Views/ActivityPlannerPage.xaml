@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="WeatherStationApp.Views.ActivityPlannerPage"
     Title="Activity Planner"
-    BackgroundColor="#F3F6FB">
+    BackgroundColor="{AppThemeBinding Light=#F3F6FB, Dark=#121826}">
 
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="18">
@@ -13,17 +13,17 @@
                 Text="Activity Planner"
                 FontSize="26"
                 FontAttributes="Bold"
-                TextColor="#172554" />
+                TextColor="{AppThemeBinding Light=#172554, Dark=White}" />
 
             <Label
                 Text="Plan your activities around the weather."
                 FontSize="14"
-                TextColor="#64748B" />
+                TextColor="{AppThemeBinding Light=#64748B, Dark=#CBD5E1}" />
 
             <Border
-                BackgroundColor="White"
-                Padding="18"
-                StrokeThickness="0">
+                BackgroundColor="{AppThemeBinding Light=White, Dark=#1E293B}"
+                Stroke="{AppThemeBinding Light=#E2E8F0, Dark=#334155}"
+                Padding="18">
 
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="18" />
@@ -35,23 +35,34 @@
                         Text="Create an activity"
                         FontSize="19"
                         FontAttributes="Bold"
-                        TextColor="#172554" />
+                        TextColor="{AppThemeBinding Light=#172554, Dark=White}" />
 
                     <Entry
                         x:Name="ActivityNameEntry"
-                        Placeholder="Activity name (e.g. Coastal walk)" />
+                        Placeholder="Activity name (e.g. Coastal walk)"
+                        TextColor="{AppThemeBinding Light=#172554, Dark=White}"
+                        PlaceholderColor="{AppThemeBinding Light=#64748B, Dark=#94A3B8}"
+                        BackgroundColor="{AppThemeBinding Light=#F8FAFC, Dark=#334155}" />
 
                     <DatePicker
-                        x:Name="ActivityDatePicker" />
+                        x:Name="ActivityDatePicker"
+                        TextColor="{AppThemeBinding Light=#172554, Dark=White}"
+                        BackgroundColor="{AppThemeBinding Light=#F8FAFC, Dark=#334155}" />
 
                     <Picker
                         x:Name="LocationPicker"
                         Title="Choose a location"
+                        TitleColor="{AppThemeBinding Light=#64748B, Dark=#94A3B8}"
+                        TextColor="{AppThemeBinding Light=#172554, Dark=White}"
+                        BackgroundColor="{AppThemeBinding Light=#F8FAFC, Dark=#334155}"
                         ItemDisplayBinding="{Binding DisplayName}" />
 
                     <Editor
                         x:Name="ActivityDescriptionEditor"
                         Placeholder="Additional details..."
+                        PlaceholderColor="{AppThemeBinding Light=#64748B, Dark=#94A3B8}"
+                        TextColor="{AppThemeBinding Light=#172554, Dark=White}"
+                        BackgroundColor="{AppThemeBinding Light=#F8FAFC, Dark=#334155}"
                         HeightRequest="85" />
 
                     <Button
@@ -68,7 +79,7 @@
                 Text="My Planned Activities"
                 FontSize="21"
                 FontAttributes="Bold"
-                TextColor="#172554" />
+                TextColor="{AppThemeBinding Light=#172554, Dark=White}" />
 
             <VerticalStackLayout
                 x:Name="ActivitiesList"

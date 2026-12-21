@@ -1,7 +1,7 @@
 
-using System.Collections.ObjectModel;
 using WeatherStationApp.Models;
 using WeatherStationApp.Services;
+using Microsoft.Maui.Controls.Shapes;
 
 namespace WeatherStationApp.Views;
 
@@ -11,6 +11,24 @@ public partial class ComparePage : ContentPage
     private readonly StorageService _storageService = new();
 
     private const string StorageFileName = "locations.json";
+
+    private bool IsDarkMode =>
+        Application.Current?.RequestedTheme == AppTheme.Dark;
+
+    private Color CardBackground =>
+        IsDarkMode
+            ? Color.FromArgb("#1E293B")
+            : Colors.White;
+
+    private Color MainTextColor =>
+        IsDarkMode
+            ? Colors.White
+            : Color.FromArgb("#172554");
+
+    private Color SecondaryTextColor =>
+        IsDarkMode
+            ? Color.FromArgb("#CBD5E1")
+            : Color.FromArgb("#64748B");
 
     public ComparePage()
     {
@@ -43,7 +61,7 @@ public partial class ComparePage : ContentPage
                 ComparisonList.Children.Add(new Label
                 {
                     Text = "No saved locations available.",
-                    TextColor = Colors.Gray
+                    TextColor = SecondaryTextColor
                 });
 
                 return;
@@ -54,7 +72,7 @@ public partial class ComparePage : ContentPage
                 Label loadingLabel = new()
                 {
                     Text = $"Loading weather for {city.DisplayName}...",
-                    TextColor = Colors.Gray
+                    TextColor = SecondaryTextColor
                 };
 
                 ComparisonList.Children.Add(loadingLabel);
@@ -71,10 +89,12 @@ public partial class ComparePage : ContentPage
 
                 Border weatherCard = new()
                 {
-                    BackgroundColor = Colors.White,
-                    StrokeThickness = 0,
+                    BackgroundColor = CardBackground,
+                    Stroke = IsDarkMode
+                        ? Color.FromArgb("#334155")
+                        : Color.FromArgb("#E2E8F0"),
                     Padding = 18,
-                    StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle
+                    StrokeShape = new RoundRectangle
                     {
                         CornerRadius = 18
                     },
@@ -88,7 +108,7 @@ public partial class ComparePage : ContentPage
                                 Text = city.DisplayName,
                                 FontSize = 20,
                                 FontAttributes = FontAttributes.Bold,
-                                TextColor = Color.FromArgb("#172554")
+                                TextColor = MainTextColor
                             },
                             new Label
                             {
@@ -101,22 +121,22 @@ public partial class ComparePage : ContentPage
                             {
                                 Text = weather.GetWeatherDescription(),
                                 FontSize = 16,
-                                TextColor = Colors.Gray
+                                TextColor = SecondaryTextColor
                             },
                             new Label
                             {
                                 Text = $"Feels like: {weather.FeelsLike:F1}°C",
-                                TextColor = Colors.DarkSlateGray
+                                TextColor = SecondaryTextColor
                             },
                             new Label
                             {
                                 Text = $"Wind: {weather.WindSpeed:F1} km/h",
-                                TextColor = Colors.DarkSlateGray
+                                TextColor = SecondaryTextColor
                             },
                             new Label
                             {
                                 Text = $"Humidity: {weather.Humidity:F0}%",
-                                TextColor = Colors.DarkSlateGray
+                                TextColor = SecondaryTextColor
                             }
                         }
                     }
