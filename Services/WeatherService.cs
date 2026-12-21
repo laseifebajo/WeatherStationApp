@@ -79,6 +79,7 @@ public async Task<List<DailyForecast>?> GetForecastAsync(
 
         // Reuse cached data if it is less than six hours old.
         if (cachedForecast != null &&
+            cachedForecast.RetrievedAt <= DateTime.UtcNow &&
             cachedForecast.RetrievedAt > DateTime.UtcNow.AddHours(-6))
         {
             return cachedForecast.Forecasts;

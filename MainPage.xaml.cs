@@ -142,26 +142,26 @@ public partial class MainPage : ContentPage
                 ColumnSpacing = 12
             };
 
-           var dayDetails = new VerticalStackLayout
-{
-    Spacing = 3,
-    Children =
-    {
-        new Label
-        {
-            Text = $"{day.GetWeatherIcon()}  {day.Date}",
-            TextColor = MainTextColor,
-            FontAttributes = FontAttributes.Bold,
-            FontSize = 15
-        },
-        new Label
-        {
-            Text = day.GetWeatherDescription(),
-            FontSize = 12,
-            TextColor = SecondaryTextColor
-        }
-    }
-};
+            var dayDetails = new VerticalStackLayout
+            {
+                Spacing = 3,
+                Children =
+                {
+                    new Label
+                    {
+                        Text = $"{day.GetWeatherIcon()}  {day.Date}",
+                        TextColor = MainTextColor,
+                        FontAttributes = FontAttributes.Bold,
+                        FontSize = 15
+                    },
+                    new Label
+                    {
+                        Text = day.GetWeatherDescription(),
+                        FontSize = 12,
+                        TextColor = SecondaryTextColor
+                    }
+                }
+            };
 
             var temperatures = new Label
             {
@@ -224,6 +224,12 @@ public partial class MainPage : ContentPage
                     },
                     new Label
                     {
+                        Text = hour.GetWeatherIcon(),
+                        FontSize = 25,
+                        HorizontalTextAlignment = TextAlignment.Center
+                    },
+                    new Label
+                    {
                         Text = hour.GetWeatherDescription(),
                         FontSize = 10,
                         TextColor = MainTextColor,
@@ -249,9 +255,9 @@ public partial class MainPage : ContentPage
             HourlyForecastList.Children.Add(card);
         }
     }
-    private async void OnOpenMeteoTapped(object? sender, TappedEventArgs e)
-{
-    await Launcher.Default.OpenAsync("https://open-meteo.com/");
-}
 
+    private async void OnOpenMeteoTapped(object? sender, TappedEventArgs e)
+    {
+        await Launcher.Default.OpenAsync("https://open-meteo.com/");
+    }
 }
