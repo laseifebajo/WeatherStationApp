@@ -169,12 +169,20 @@
             </VerticalStackLayout>
 
             <!-- Attribution -->
-            <Label
-                Text="Weather data by Open-Meteo.com"
-                FontSize="12"
-                TextColor="{AppThemeBinding Light=#64748B, Dark=#CBD5E1}"
-                HorizontalOptions="Center"
-                Margin="0,0,0,15" />
+            
+<Label
+    Text="Weather data by Open-Meteo.com"
+    FontSize="12"
+    TextColor="{AppThemeBinding Light=#64748B, Dark=#CBD5E1}"
+    HorizontalOptions="Center"
+    Margin="0,0,0,15">
+
+    <Label.GestureRecognizers>
+        <TapGestureRecognizer Tapped="OnOpenMeteoTapped" />
+    </Label.GestureRecognizers>
+
+</Label>
+
 
         </VerticalStackLayout>
     </ScrollView>

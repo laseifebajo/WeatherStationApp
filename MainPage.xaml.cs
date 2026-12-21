@@ -247,4 +247,9 @@ public partial class MainPage : ContentPage
             HourlyForecastList.Children.Add(card);
         }
     }
+    private async void OnOpenMeteoTapped(object? sender, TappedEventArgs e)
+{
+    await Launcher.Default.OpenAsync("https://open-meteo.com/");
+}
+
 }

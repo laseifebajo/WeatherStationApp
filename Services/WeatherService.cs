@@ -8,6 +8,7 @@ namespace WeatherStationApp.Services;
 public class WeatherService
 {
     private readonly HttpClient _httpClient;
+    private readonly StorageService _storageService = new();
 
     public WeatherService()
     {
@@ -60,9 +61,29 @@ public async Task<WeatherData?> GetWeatherAsync(double latitude,double longitude
 }
 
     
-public async Task<List<DailyForecast>?> GetForecastAsync(double latitude = 53.2707,double longitude = -9.0568){
+
+public async Task<List<DailyForecast>?> GetForecastAsync(
+    double latitude = 53.2707,
+    double longitude = -9.0568)
+{
+    string cacheFile =
+        $"forecast_{latitude.ToString(CultureInfo.InvariantCulture).Replace("-", "m").Replace(".", "_")}_" +
+        $"{longitude.ToString(CultureInfo.InvariantCulture).Replace("-", "m").Replace(".", "_")}.json";
+
+    ForecastCache? cachedForecast = null;
+
     try
     {
+        cachedForecast =
+            await _storageService.LoadAsync<ForecastCache>(cacheFile);
+
+        // Reuse cached data if it is less than six hours old.
+        if (cachedForecast != null &&
+            cachedForecast.RetrievedAt > DateTime.UtcNow.AddHours(-6))
+        {
+            return cachedForecast.Forecasts;
+        }
+
         string lat = latitude.ToString(CultureInfo.InvariantCulture);
         string lon = longitude.ToString(CultureInfo.InvariantCulture);
 
@@ -101,11 +122,19 @@ public async Task<List<DailyForecast>?> GetForecastAsync(double latitude = 53.27
                 RainProbability = rain[i].ValueKind == JsonValueKind.Null
                     ? 0
                     : rain[i].GetInt32()
-                    
             });
-            
         }
-        
+
+        // Save the forecast and retrieval time locally.
+        ForecastCache newCache = new()
+        {
+            Latitude = latitude,
+            Longitude = longitude,
+            RetrievedAt = DateTime.UtcNow,
+            Forecasts = forecasts
+        };
+
+        await _storageService.SaveAsync(cacheFile, newCache);
 
         return forecasts;
     }
@@ -114,9 +143,14 @@ public async Task<List<DailyForecast>?> GetForecastAsync(double latitude = 53.27
         System.Diagnostics.Debug.WriteLine(
             $"Forecast request failed: {ex.Message}");
 
+        // If the API fails, use previously cached data if available.
+        if (cachedForecast != null)
+            return cachedForecast.Forecasts;
+
         return null;
     }
 }
+
 
 public async Task<List<HourlyForecast>?> GetHourlyForecastAsync(double latitude = 53.2707,double longitude = -9.0568){
     try
